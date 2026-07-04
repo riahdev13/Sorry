@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Stella</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF3EC;
+    --cream-deep:#F3E6DC;
+    --rose:#E3A6AC;
+    --rose-deep:#C97D86;
+    --plum:#4A3140;
+    --plum-soft:#7A5C68;
+    --shadow-light:#ffffff;
+    --shadow-dark:#e3d3ca;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--plum);
+    font-family:'Nunito',sans-serif;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  /* ---------- THREAD (runs the whole page) ---------- */
+  #thread-canvas{
+    position:absolute;
+    top:0; left:50%;
+    width:4px;
+    height:100%;
+    transform:translateX(-50%);
+    z-index:1;
+    pointer-events:none;
+  }
+  #thread-svg{width:100%;height:100%;overflow:visible;}
+  #thread-path{
+    fill:none;
+    stroke:var(--rose);
+    stroke-width:2.5;
+    stroke-linecap:round;
+    filter:drop-shadow(0 0 3px rgba(201,125,134,0.35));
+  }
+
+  section{
+    position:relative;
+    z-index:2;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:90px 24px;
+    text-align:center;
+  }
+
+  /* ---------- SECTION LABELS ---------- */
+  .section-eyebrow{
+    font-size:12px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--rose-deep);
+    font-weight:700;
+    margin-bottom:14px;
+  }
+  h2{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    font-size:clamp(28px,5vw,44px);
+    margin-bottom:28px;
+    max-width:680px;
+    line-height:1.2;
+  }
+  .lede{
+    max-width:580px;
+    font-size:16.5px;
+    line-height:1.8;
+    color:var(--plum-soft);
+    margin-bottom:8px;
+  }
+
+  /* ---------- HEART (used in closing locket) ---------- */
+  .heart{
+    width:44px;height:40px;position:relative;
+    animation:beat 1.8s ease-in-out infinite;
+  }
+  .heart:before, .heart:after{
+    content:"";
+    position:absolute;
+    top:0; width:23px; height:38px;
+    border-radius:23px 23px 0 0;
+    background:var(--rose-deep);
+  }
+  .heart:before{left:21px; transform:rotate(-45deg); transform-origin:0 100%;}
+  .heart:after{left:-2px; transform:rotate(45deg); transform-origin:100% 100%;}
+  @keyframes beat{0%,100%{transform:scale(1);}25%{transform:scale(1.08);}40%{transform:scale(0.97);}55%{transform:scale(1.05);}}
+
+  /* ---------- CONFESSIONS ---------- */
+  #confessions{background:var(--cream);}
+  .confess-list{
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+    max-width:620px;
+    width:100%;
+  }
+  .confess-card{
+    background:var(--cream);
+    border-radius:24px;
+    padding:24px 28px;
+    text-align:left;
+    box-shadow: 8px 8px 18px var(--shadow-dark), -8px -8px 18px var(--shadow-light);
+    display:flex;
+    gap:18px;
+    align-items:flex-start;
+    transition:transform .3s ease;
+    cursor:pointer;
+  }
+  .confess-card:hover{transform:translateY(-4px) rotate(-0.6deg);}
+  .confess-card:active{transform:scale(0.98) rotate(0deg);}
+  .confess-mark{transition:transform .4s ease;}
+  .confess-card:hover .confess-mark{transform:rotate(-14deg) scale(1.1);}
+  .confess-mark{
+    flex-shrink:0;
+    width:36px;height:36px;
+    border-radius:50%;
+    background:var(--cream);
+    box-shadow: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--rose-deep);
+    font-size:15px;
+    font-weight:700;
+  }
+  .confess-card p{font-size:15px; line-height:1.7; color:var(--plum);}
+  .confess-card strong{color:var(--rose-deep); font-weight:700;}
+
+  /* ---------- PAIN / RAIN ---------- */
+  #pain{
+    background:linear-gradient(180deg, var(--cream) 0%, #EFE1DA 100%);
+    overflow:hidden;
+  }
+  .rain{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;}
+  .drop{
+    position:absolute;
+    top:-10%;
+    width:1.5px;
+    height:60px;
+    background:linear-gradient(to bottom, transparent, rgba(122,92,104,0.35));
+    animation:fall linear infinite;
+  }
+  @keyframes fall{to{transform:translateY(120vh);}}
+
+  /* ---------- YEARS ---------- */
+  #years{background:#EFE1DA;}
+  .years-row{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+    justify-content:center;
+    max-width:720px;
+  }
+  .year-pill{
+    background:var(--cream);
+    border-radius:18px;
+    padding:20px 22px;
+    width:150px;
+    box-shadow: 7px 7px 16px var(--shadow-dark), -7px -7px 16px var(--shadow-light);
+    transition:transform .3s ease;
+  }
+  .year-pill:hover{transform:translateY(-6px) scale(1.03);}
+  .year-pill .num{font-family:'Fraunces',serif;font-size:28px;color:var(--rose-deep);font-weight:600;}
+  .year-pill .lbl{font-size:12.5px;color:var(--plum-soft);margin-top:4px;line-height:1.5;}
+
+  /* ---------- NAMES ---------- */
+  #names{
+    background:radial-gradient(ellipse at 50% 50%, var(--cream-deep), var(--cream));
+  }
+  .names-cloud{
+    display:flex;flex-wrap:wrap;gap:14px;justify-content:center;max-width:600px;margin-bottom:30px;
+  }
+  .name-chip{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:17px;
+    padding:10px 22px;
+    border-radius:999px;
+    background:var(--cream);
+    color:var(--rose-deep);
+    box-shadow: 6px 6px 14px var(--shadow-dark), -6px -6px 14px var(--shadow-light);
+    cursor:pointer;
+    transition:transform .25s ease, background .25s ease, color .25s ease;
+    position:relative;
+  }
+  .name-chip:hover{transform:translateY(-3px);}
+  .name-chip.picked{
+    background:var(--rose-deep);
+    color:var(--cream);
+    transform:scale(1.08);
+    animation:pop .35s ease;
+  }
+  @keyframes pop{0%{transform:scale(1);}50%{transform:scale(1.18);}100%{transform:scale(1.08);}}
+
+  /* ---------- PROMISES ---------- */
+  #promises{background:var(--cream);}
+  .promise-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));
+    gap:18px;
+    max-width:640px;
+    width:100%;
+  }
+  .promise-card{
+    background:var(--cream);
+    border-radius:20px;
+    padding:22px 20px;
+    text-align:left;
+    box-shadow: 8px 8px 18px var(--shadow-dark), -8px -8px 18px var(--shadow-light);
+  }
+  .promise-card .icon{font-size:20px;margin-bottom:10px;display:block;}
+  .promise-card p{font-size:14px;line-height:1.6;color:var(--plum-soft);}
+  .promise-card strong{color:var(--plum);display:block;font-size:15.5px;margin-bottom:6px;font-family:'Fraunces',serif;}
+
+  /* ---------- CLOSING ---------- */
+  #closing{
+    background:linear-gradient(180deg, var(--cream) 0%, var(--cream-deep) 100%);
+  }
+  .locket{
+    width:110px;height:110px;
+    border-radius:50%;
+    background:var(--cream);
+    box-shadow: inset 6px 6px 14px var(--shadow-dark), inset -6px -6px 14px var(--shadow-light), 0 0 0 6px rgba(227,166,172,0.15);
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:28px;
+    cursor:pointer;
+    transition:transform .3s ease;
+  }
+  .locket:hover{transform:scale(1.05);}
+  .locket:active{transform:scale(0.94);}
+  .reveal-note{
+    max-width:500px;
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:17px;
+    line-height:1.8;
+    color:var(--plum);
+    margin-bottom:8px;
+  }
+  .tap-hint{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--plum-soft);opacity:0.7;margin-bottom:6px;}
+  /* heart burst particles from the locket */
+  .burst-heart{
+    position:fixed;
+    font-size:18px;
+    pointer-events:none;
+    z-index:50;
+    animation:burst-up 1.4s ease-out forwards;
+  }
+  @keyframes burst-up{
+    0%{opacity:1; transform:translate(0,0) scale(0.6) rotate(0deg);}
+    100%{opacity:0; transform:translate(var(--bx), -140px) scale(1.1) rotate(var(--br));}
+  }
+  .closing-msg{
+    max-width:520px;
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:17px;
+    line-height:1.8;
+    color:var(--plum);
+    margin-top:26px;
+  }
+  .closing-hearts{font-size:22px; margin-top:14px;}
+  .signature{
+    margin-top:36px;
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:20px;
+    color:var(--rose-deep);
+  }
+
+  /* fade-in on scroll */
+  .fade-up{opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease;}
+  .fade-up.visible{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<div id="thread-canvas">
+  <svg id="thread-svg" preserveAspectRatio="none">
+    <path id="thread-path" d=""></path>
+  </svg>
+</div>
+
+<!-- CONFESSIONS -->
+<section id="confessions">
+  <p class="section-eyebrow fade-up">What I did</p>
+  <h2 class="fade-up">Baby I have to admit that nimekukosea... sana 🥺</h2>
+  <div class="confess-list">
+    <div class="confess-card fade-up">
+      <div class="confess-mark">1</div>
+      <p><strong>I pulled away from you.</strong> Instead of talking to you, I distanced myself and let you sit in the confusion of that alone. 😔</p>
+    </div>
+    <div class="confess-card fade-up">
+      <div class="confess-mark">2</div>
+      <p><strong>I ignored you.</strong> You reached for me and I wasn't there the way I should've been. Am sorry 😭😭🙏</p>
+    </div>
+    <div class="confess-card fade-up">
+      <div class="confess-mark">3</div>
+      <p><strong>I let my replies go cold and late.</strong> You waited for me for minutes, even hours, but I wasn't as available as I should have been for you.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PAIN -->
+<section id="pain">
+  <div class="rain" id="rain"></div>
+  <p class="section-eyebrow fade-up">The nights I caused</p>
+  <p class="lede fade-up">I made you cry, made you feel ignored, and put your heart in pain. Sijui kama utawahi kunisamehe. Sina uhakika kuwa utaniskiza nikisema kuwa najutia yote niliyokufanyia.</p>
+</section>
+
+<!-- YEARS -->
+<section id="years">
+  <p class="section-eyebrow fade-up">Almost four years, babe 🥺</p>
+  <h2 class="fade-up">This isn't the whole story of us. It's just the part I broke.</h2>
+  <div class="years-row">
+    <div class="year-pill fade-up"><div class="num">Y1</div><div class="lbl">learning each other</div></div>
+    <div class="year-pill fade-up"><div class="num">Y2</div><div class="lbl">choosing each other daily</div></div>
+    <div class="year-pill fade-up"><div class="num">Y3</div><div class="lbl">building something real</div></div>
+    <div class="year-pill fade-up"><div class="num">Y4</div><div class="lbl">still here, still trying</div></div>
+  </div>
+</section>
+
+<!-- NAMES -->
+<section id="names">
+  <p class="section-eyebrow fade-up">The names you call me</p>
+  <h2 class="fade-up">I haven't forgotten how you say them.</h2>
+  <div class="names-cloud">
+    <span class="name-chip fade-up" data-chip>Sweetheart</span>
+    <span class="name-chip fade-up" data-chip>baby</span>
+    <span class="name-chip fade-up" data-chip>my love</span>
+    <span class="name-chip fade-up" data-chip>love of my life</span>
+    <span class="name-chip fade-up" data-chip>Darling</span>
+  </div>
+  <p class="lede fade-up">Every one of those names is something you gave me freely, out of love I didn't always earn back. I'm not writing this to hear them again right away. I'm writing it because I want to become someone who deserves to be called that, every day — not just on the good ones.</p>
+</section>
+
+<!-- PROMISES -->
+<section id="promises">
+  <p class="section-eyebrow fade-up">Not words. Actions.</p>
+  <h2 class="fade-up">What I'm actually going to do differently</h2>
+  <div class="promise-grid">
+    <div class="promise-card fade-up">
+      <span class="icon">💬</span>
+      <strong>I reply. Fast, and honestly.</strong>
+      <p>No more silence, no more disappearing.</p>
+    </div>
+    <div class="promise-card fade-up">
+      <span class="icon">👀</span>
+      <strong>I make you feel seen.</strong>
+      <p>Not just loved in theory — shown, in the small daily ways that actually land.</p>
+    </div>
+    <div class="promise-card fade-up">
+      <span class="icon">⏳</span>
+      <strong>I give you time.</strong>
+      <p>You don't owe me forgiveness on my timeline. I'll show up consistently, for as long as it takes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section id="closing">
+  <p class="tap-hint fade-up">tap the heart 💛</p>
+  <div class="locket" id="locket"><div class="heart"></div></div>
+
+  <p class="closing-msg fade-up">Babe I want to be the only person calling you the love of his life, sweetheart, and all the romantic names. Please babe, forgive me.</p>
+  <p class="closing-hearts fade-up">I love you ❤️❤️</p>
+  <div class="signature fade-up">— always yours, even now</div>
+</section>
+
+<script>
+  // fade-up on scroll
+  const faders = document.querySelectorAll('.fade-up');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.2 });
+  faders.forEach(f => io.observe(f));
+
+  // rain
+  const rainContainer = document.getElementById('rain');
+  for (let i = 0; i < 40; i++) {
+    const d = document.createElement('div');
+    d.className = 'drop';
+    d.style.left = Math.random() * 100 + '%';
+    d.style.animationDuration = (1 + Math.random() * 1.2) + 's';
+    d.style.animationDelay = (Math.random() * 2) + 's';
+    d.style.opacity = 0.4 + Math.random() * 0.5;
+    rainContainer.appendChild(d);
+  }
+
+  // locket tap: burst little hearts into the air
+  document.getElementById('locket').addEventListener('click', (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const originX = rect.left + rect.width / 2;
+    const originY = rect.top + rect.height / 2;
+    const emojis = ['❤️','💛','💫','🥰'];
+    for (let i = 0; i < 10; i++) {
+      const h = document.createElement('div');
+      h.className = 'burst-heart';
+      h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      h.style.left = originX + 'px';
+      h.style.top = originY + 'px';
+      h.style.setProperty('--bx', (Math.random() * 160 - 80) + 'px');
+      h.style.setProperty('--br', (Math.random() * 60 - 30) + 'deg');
+      h.style.animationDelay = (Math.random() * 0.15) + 's';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 1600);
+    }
+  });
+
+  // name chips: tap to "pick" one, with a little pop and a heart burst
+  document.querySelectorAll('[data-chip]').forEach(chip => {
+    chip.addEventListener('click', (e) => {
+      chip.classList.toggle('picked');
+      if (chip.classList.contains('picked')) {
+        const rect = chip.getBoundingClientRect();
+        const h = document.createElement('div');
+        h.className = 'burst-heart';
+        h.textContent = '💗';
+        h.style.left = (rect.left + rect.width / 2) + 'px';
+        h.style.top = rect.top + 'px';
+        h.style.setProperty('--bx', (Math.random() * 40 - 20) + 'px');
+        h.style.setProperty('--br', '0deg');
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 1600);
+      }
+    });
+  });
+
+  // thread path drawn along document height, gently wavy
+  function drawThread() {
+    const svg = document.getElementById('thread-svg');
+    const path = document.getElementById('thread-path');
+    const h = document.body.scrollHeight;
+    svg.setAttribute('viewBox', `0 0 4 ${h}`);
+    let d = `M2,0 `;
+    const segment = 140;
+    let x = 2;
+    for (let y = segment; y < h; y += segment) {
+      const wobble = (Math.sin(y / 240) * 3);
+      x = 2 + wobble;
+      d += `Q${x + (Math.random() > 0.5 ? 2 : -2)},${y - segment / 2} ${x},${y} `;
+    }
+    path.setAttribute('d', d);
+  }
+  window.addEventListener('load', drawThread);
+  window.addEventListener('resize', drawThread);
+</script>
+</body>
+</html>
+
